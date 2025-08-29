@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <title>فروع مطعم مجابيس - أصالة الضيافة</title>
+<style>
+    /* ----- بداية الستايل العربي الأصيل (هوية مجابيس المطورة) ----- */
+    :root {
+        /* لوحة ألوان ترابية دافئة مستوحاة من التراث العربي */
+        --brand-dark-blue: #0f2c3a;     /* كحلي غامق (لون الليل) */
+        --brand-beige-light: #f5efe1;  /* بيج فاتح (لون المخطوطات) */
+        --brand-beige-dark: #d3c2a9;   /* بيج داكن (لون الرمل والخيش) */
+        --brand-brown: #4a3f35;         /* بني محروق (لون الخشب العتيق) */
+        --brand-red: #c0392b;           /* أحمر قرمزي (لون التوابل) */
+        --brand-red-hover: #a93125;    /* أحمر أغمق عند المرور */
+        --brand-gold: #b29a7e;          /* ذهبي مطفي (لون الزخارف) */
+
+        /* تخصيص الألوان */
+        --main-bg-color: var(--brand-dark-blue);
+        --card-bg-color: var(--brand-beige-light);
+        --primary-text-color: var(--brand-brown);
+        --secondary-text-color: #6d5f53;
+        --accent-color: var(--brand-red); 
+        --accent-hover-color: var(--brand-red-hover);
+        --header-bg-color: transparent; /* سيتم التحكم به عبر التدرج */
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        font-family: 'Cairo', sans-serif;
+        background-color: var(--main-bg-color);
+        color: var(--primary-text-color);
+        display: flex;
+        justify-content: center;
+        align-items: flex-start; /* للسماح بالمساحة العلوية */
+        min-height: 100vh;
+        padding: 40px 20px;
+        overflow-x: hidden;
+        line-height: 1.8;
+    }
+
+    /* الطبقة الخلفية: الباترن العربي الهندسي */
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        background-image: url('WhatsApp Image 2025-08-28 at 1.51.56 PM.jpeg');
+        background-size: 500px;
+        background-repeat: repeat;
+        opacity: 0.04;
+        pointer-events: none;
+    }
+
+    .locations-section {
+        width: 100%;
+        max-width: 1200px;
+        background-color: var(--card-bg-color);
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        position: relative; 
+        z-index: 1;
+        opacity: 0; /* للتحريك */
+        visibility: hidden; /* للتحريك */
+        isolation: isolate; 
+        border: 2px solid var(--brand-gold);
+    }
+    
+    /* الطبقة الثانية: ملمس الخيش داخل الحاوية */
+    .locations-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('WhatsApp Image 2025-08-28 at 1.51.56 PM.jpeg');
+        background-size: cover;
+        opacity: 0.06; 
+        z-index: -1;
+    }
+
+    /* --- تصميم الهيدر الفخم --- */
+    .section-header {
+        padding: 40px 20px 30px;
+        position: relative;
+        background: linear-gradient(to bottom, rgba(211, 194, 169, 0.2), rgba(211, 194, 169, 0));
+        border-bottom: 2px solid var(--brand-gold);
+        text-align: center;
+    }
+    
+    /* زخرفة للعنوان */
+    .section-header::before, .section-header::after {
+        content: '◆';
+        font-family: serif;
+        font-size: 1.5rem;
+        color: var(--brand-gold);
+        opacity: 0.7;
+        margin: 0 15px;
+    }
+
+    .section-title {
+        font-family: 'Aref Ruqaa', serif;
+        font-size: clamp(2.5rem, 6vw, 4rem); /* حجم متجاوب */
+        font-weight: 700;
+        color: var(--accent-color);
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        display: inline-block; /* لتطبيق الزخارف بجانبه */
+        position: relative;
+        margin-bottom: 10px;
+    }
+
+    /* إضافة زخرفة عربية تحت العنوان */
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 120px;
+        height: 15px;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 15"><path d="M0,7.5 Q30,0 60,7.5 T120,7.5" fill="none" stroke="%23b29a7e" stroke-width="2"/><path d="M0,7.5 Q30,15 60,7.5 T120,7.5" fill="none" stroke="%23b29a7e" stroke-width="2"/></svg>');
+        background-repeat: no-repeat;
+        background-position: center;
+        margin: 15px auto 0;
+        opacity: 0.8;
+    }
+
+    .locations-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        padding: 40px; 
+        gap: 30px;
+    }
+
+    .location-card {
+        background-color: #FFFFFF;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        border: 1px solid #EAE0D5;
+        overflow: hidden;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+        display: flex;
+        flex-direction: column;
+        opacity: 0; /* للتحريك */
+        visibility: hidden; /* للتحريك */
+        position: relative;
+    }
+
+    /* زخرفة عربية في زوايا البطاقة */
+    .location-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 40px;
+        height: 40px;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M40,0 C40,22 18,40 0,40 L0,0 Z" fill="%23f5efe1"/></svg>');
+        z-index: 2;
+    }
+
+    .location-card::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 40px;
+        height: 40px;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M0,40 C0,18 22,0 40,0 L40,40 Z" fill="%23f5efe1"/></svg>');
+        z-index: 2;
+    }
+
+    .location-card:hover { 
+        transform: translateY(-10px) scale(1.02); 
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15); 
+    }
+    
+    .card-header {
+        background-color: #FDFBF7;
+        padding: 20px;
+        border-bottom: 1px dashed var(--brand-gold);
+        position: relative;
+    }
+    
+    .card-title {
+        font-family: 'Aref Ruqaa', serif;
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--primary-text-color);
+        text-align: center;
+        margin: 0;
+    }
+    
+    .card-content {
+        padding: 20px;
+        flex-grow: 1; /* لجعل المحتوى يأخذ المساحة المتبقية */
+    }
+
+    .card-details p { 
+        font-size: 1.1rem; 
+        color: var(--secondary-text-color); 
+        margin-bottom: 15px; 
+        line-height: 1.8;
+        font-weight: 500;
+        text-align: center;
+    }
+    
+    .card-map-container {
+        position: relative;
+        padding-top: 60%; /* Aspect Ratio 10:6 */
+        overflow: hidden;
+        border: 1px solid #eae0d5;
+        margin: 0 10px;
+        border-radius: 8px;
+    }
+
+    .card-map { 
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%; 
+        height: 100%; 
+        border: none;
+        filter: sepia(30%) contrast(110%); /* فلتر بسيط للخريطة لتتناسق مع الهوية */
+    }
+
+    .card-actions { 
+        padding: 20px; 
+        text-align: center; 
+        background-color: #FDFBF7;
+        border-top: 1px solid #EAE0D5; 
+    }
+    
+    .btn-call {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 30px;
+        border-radius: 8px;
+        background-color: var(--accent-color);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.2rem;
+        font-family: 'Cairo', sans-serif;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px -2px rgba(192, 57, 43, 0.4);
+        border: 1px solid transparent;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-call::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+        transform: translateX(-100%);
+        transition: transform 0.6s ease;
+    }
+
+    .btn-call:hover::before {
+        transform: translateX(100%);
+    }
+
+    .btn-call:hover { 
+        background-color: var(--accent-hover-color); 
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px -2px rgba(192, 57, 43, 0.6);
+    }
+    .btn-call i { 
+        margin-left: 10px; /* تم تعديله ليتناسب مع dir=rtl */
+        transition: transform 0.3s ease;
+    }
+
+    .btn-call:hover i {
+        transform: rotate(15deg);
+    }
+
+    /* عنصر زخرفي إضافي */
+    .arabesque-decoration {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        width: 60px;
+        height: 60px;
+        opacity: 0.1;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><path d="M30,5 C40,5 50,10 55,20 C60,30 55,40 45,45 C35,50 25,45 20,35 C15,25 20,15 30,5 Z" fill="none" stroke="%234a3f35" stroke-width="1"/></svg>');
+        background-repeat: no-repeat;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    @media (max-width: 992px) {
+        .locations-container {
+            grid-template-columns: 1fr;
+            padding: 30px 20px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        body { padding: 20px 10px; }
+        .section-header::before, .section-header::after {
+            display: none; /* إخفاء الزخارف على الشاشات الصغيرة */
+        }
+        .section-title { font-size: 2.8rem; }
+        .card-title { font-size: 2rem; }
+        .location-card::before, 
+        .location-card::after {
+            display: none; /* إخفاء الزخارف على الشاشات الصغيرة */
+        }
+    }
+</style>
+</head>
+<body>
+
+<section class="locations-section">
+    <div class="arabesque-decoration"></div>
+    <header class="section-header">
+        <h2 class="section-title">فروعنــــا</h2>
+    </header>
+    
+    <div class="locations-container">
+        <!-- ===== فرع الشيخ زايد ===== -->
+        <div class="location-card">
+            <div class="card-header"><h3 class="card-title">فرع الشيخ زايد</h3></div>
+            <div class="card-content"><div class="card-details"><p>الحي 13، المجاورة الثانية، بجوار مول أركان بلازا، الشيخ زايد.</p></div></div>
+            <div class="card-map-container"><iframe class="card-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d372.9711058031504!2d31.038146847225896!3d30.038318757139166!2m3!1f0!2f0!3f0!3m2!i1024!2i768!4f13.1!3m3!1m2!1s0x14585be94e5c692b%3A0xc500892432de8fb1!2z2YXYt9i52YUg2YXYrNin2KjZitizINmE2YTZhdij2YPZiNmE2KfYqiDYp9mE2YPZiNmK2KrZitip!5e0!3m2!1sen!2seg!4v1755186672377!5m2!1sen!2seg" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+            <div class="card-actions"><a href="tel:01027527593" class="btn-call"><i class="fas fa-phone"></i> للحجز والطلب</a></div>
+        </div>
+        <!-- ===== فرع الدقي ===== -->
+        <div class="location-card">
+            <div class="card-header"><h3 class="card-title">فرع الدقي</h3></div>
+            <div class="card-content"><div class="card-details"><p>15 شارع مصدق، من شارع محي الدين أبو العز، الدقي، الجيزة.</p></div></div>
+            <div class="card-map-container"><iframe class="card-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d810.2815702248878!2d31.216525280071536!3d30.04415607590285!2m3!1f0!2f0!3f0!3m2!i1024!2i768!4f13.1!3m3!1m2!1s0x1458417258bf37db%3A0xfb7636728e9e78c!2z2YXYt9i52YUg2YXYrNin2KjZitizINmE2YTZhdin2YPZiNmE2KfYqiDYp9mE2YPZiNmK2KrZitip!5e0!3m2!1sen!2seg!4v1755187044626!5m2!1sen!2seg" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+            <div class="card-actions"><a href="tel:01205062966" class="btn-call"><i class="fas fa-phone"></i> للحجز والطلب</a></div>
+        </div>
+        <!-- ===== فرع الإسكندرية ===== -->
+        <div class="location-card">
+            <div class="card-header"><h3 class="card-title">فرع الإسكندرية</h3></div>
+            <div class="card-content"><div class="card-details"><p>شارع فؤاد، تقاطع شارع السلطان حسين، محطة الرمل، الإسكندرية.</p></div></div>
+            <div class="card-map-container"><iframe class="card-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3412.5517731793125!2d29.903450274477144!3d31.20543916263597!2m3!1f0!2f0!3f0!3m2!i1024!i768!4f13.1!3m3!1m2!1s0x14f5c37ba871cd63%3A0x6b8bfcada305704e!2z2YXYt9i52YUg2YXYrNin2KjZitizINmE2YTZhdij2YPZiNmE2KfYqiDYp9mE2YPZiNmK2KrZitip!5e0!3m2!1sen!2seg!4v1755187122577!5m2!1sen!2seg" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+            <div class="card-actions"><a href="tel:01123456789" class="btn-call"><i class="fas fa-phone"></i> للحجز والطلب</a></div>
+        </div>
+    </div>
+</section>
+
+<script type="module">
+    // استيراد مكتبة GSAP للتحريك
+    import { gsap } from "https://cdn.skypack.dev/gsap";
+
+    // --- حركة الدخول السينمائية عند تحميل الصفحة ---
+    document.addEventListener('DOMContentLoaded', () => {
+        // تحديد العناصر
+        const section = '.locations-section';
+        const title = '.section-title';
+        const cards = '.location-card';
+
+        // إخفاء العناصر أولاً ثم جعلها مرئية عبر GSAP لتجنب الوميض
+        gsap.set([section, cards], { autoAlpha: 1 });
+
+        // إنشاء timeline للتحكم في تسلسل الحركات الفاخرة
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+        tl.from(section, { 
+            duration: 1.2, 
+            scale: 0.9, 
+            opacity: 0,
+            ease: 'expo.out'
+          })
+          .from(title, { 
+              duration: 1, 
+              y: -50, 
+              opacity: 0,
+              delay: 0.2
+          }, "-=1")
+          .from('.section-header::before, .section-header::after', {
+              duration: 0.8,
+              opacity: 0,
+              scale: 0,
+          }, "-=0.8")
+          .from(cards, {
+              duration: 1,
+              y: 60,
+              opacity: 0,
+              stagger: 0.2,
+              ease: 'power4.out'
+          }, "-=0.6");
+    });
+</script>
+
+</body>
+</html>
